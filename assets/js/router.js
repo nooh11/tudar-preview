@@ -29,8 +29,6 @@ document.addEventListener("click",e=>{
   if(o){openDetail(+o.dataset.open,o);return}
   const hs=e.target.closest(".hs");
   if(hs){const was=hs.getAttribute("aria-expanded")==="true";document.querySelectorAll(".hs").forEach(x=>x.setAttribute("aria-expanded","false"));hs.setAttribute("aria-expanded",String(!was));return}
-  const pj=e.target.closest("[data-proj]");
-  if(pj){openProject(pj.dataset.proj,pj);return}
   const cp=e.target.closest("[data-copy]");
   if(cp){const v=cp.dataset.copy;const ok=()=>toast("تم النسخ: "+v);try{navigator.clipboard.writeText(v).then(ok,()=>sel(cp))}catch(err){sel(cp)}return}
 });

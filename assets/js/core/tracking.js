@@ -2,7 +2,7 @@
    التتبع (Google Tag Manager). كل الأحداث تُرسل إلى dataLayer، ومنها يقرأها GTM:
      generate_lead    عند إرسال نموذج «أخبرنا عن عقارك» في صفحة free-inspection (form_name: "free_inspection")
      calculator_used  أول ما يغيّر الزائر أي إجابة في الحاسبة
-     whatsapp_click   عند الضغط على أي زر واتساب
+     whatsapp_click   عند الضغط على أي زر واتساب، ومنه إرسال نموذج واتساب في نافذة العقار والحاسبة (core/leads.js)
      phone_click      عند الضغط على أي رقم اتصال
      consent_granted  عند موافقة الزائر على ملفات تعريف الارتباط
    ومعاملات utm_* من الرابط تُحفظ للجلسة، وتُرسل مع كل طلب عميل (انظر core/leads.js). */

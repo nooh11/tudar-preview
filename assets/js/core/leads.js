@@ -24,8 +24,10 @@ const openWa=t=>window.open(`https://wa.me/${WA_NUM}?text=`+encodeURIComponent(t
 
 /* نموذج صغير قبل واتساب: الاسم (اختياري) والجوال. withKinds يضيف اختيار نوع الاستفسار */
 const waForm=(id,label,withKinds)=>`<form class="waf" id="${id}" novalidate>${withKinds?`<div class="qch waf-k" role="radiogroup" aria-label="نوع الاستفسار">${KINDS.map((k,i)=>`<button type="button" role="radio" data-k="${k}" aria-checked="${i===0}">${k}</button>`).join("")}</div>`:""}<div class="waf-f"><input name="n" autocomplete="name" placeholder="اسمك (اختياري)" aria-label="الاسم"><input name="p" type="tel" inputmode="tel" autocomplete="tel-national" dir="ltr" class="en" placeholder="05xxxxxxxx" aria-label="رقم الجوال" required></div><span class="waf-e" hidden>اكتب رقم جوال صحيح يبدأ بـ 05</span><button class="btn btn-o" type="submit">${label}</button></form>`;
-/* info() يرجع {kind, details, msg}: msg نص رسالة واتساب بعد التحية */
-function waBind(root,info){
+/* info() يرجع {kind, details, msg}: msg نص رسالة واتساب بعد التحية.
+   الإرسال الصحيح يسجّل whatsapp_click (نوافذ العقارات والحاسبة)، إلا إذا counted:
+   النافذة الصغيرة (waQuick) سجّلته عند الضغط على الزر الذي فتحها، فلا يُحسب مرتين */
+function waBind(root,info,counted){
   const f=root.querySelector(".waf");if(!f)return;
   let kind=KINDS[0];
   f.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{kind=b.dataset.k;f.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-checked",x===b))}));
@@ -33,6 +35,7 @@ function waBind(root,info){
     const n=f.n.value.trim(),ph=normPhone(f.p.value),ok=okPhone(ph);
     f.querySelector(".waf-e").hidden=ok;f.p.setAttribute("aria-invalid",!ok);if(!ok){f.p.focus();return}
     const d=info(kind);lead(d.kind,n,ph,d.details,d.prop);
+    if(!counted)track("whatsapp_click",{link_text:f.querySelector("[type=submit]").textContent.trim().slice(0,40),page:document.body.dataset.page||""});
     openWa(`السلام عليكم${n?"، أنا "+n:""}.\n${d.msg}\nجوالي: ${ph}`);
   });
 }
@@ -41,7 +44,7 @@ function waBind(root,info){
 function waQuick(opener){
   const m=document.createElement("div");m.className="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","wqT");
   m.innerHTML=`<div class="sheet wq"><div class="bd"><button class="x" aria-label="إغلاق">×</button><h3 id="wqT" style="font-size:24px;color:var(--burg)">كلمنا على واتساب</h3><p style="color:var(--muted)">وش تبي تستفسر عنه؟ اكتب رقمك وتنفتح لك رسالة جاهزة.</p>${waForm("wafQ","افتح واتساب",true)}</div></div>`;
-  waBind(m,k=>({kind:k,details:"",msg:`أبي أستفسر عن: ${k}.`}));
+  waBind(m,k=>({kind:k,details:"",msg:`أبي أستفسر عن: ${k}.`}),true);
   mountModal(m,opener);
 }
 document.addEventListener("click",e=>{
