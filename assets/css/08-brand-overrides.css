@@ -1,6 +1,6 @@
 /* تُدار العقارات — tudar.sa
-   تعديلات الهوية: نموذج «أخبرنا عن مشروعك» البرتقالي، رأس صفحة التواصل، التدرجات */
-/* «أخبرنا عن مشروعك» in brand orange */
+   تعديلات الهوية: زر «أخبرنا عن عقارك» البرتقالي، رأس صفحة التواصل، التدرجات */
+/* «أخبرنا عن عقارك» in brand orange */
 a.btn[data-go="brief"],.nav>a.btn[data-go="brief"],.cta2-t a.btn[data-go="brief"]{background:var(--orange);color:#fff;font-weight:700}
 a.btn[data-go="brief"]:hover,.nav>a.btn[data-go="brief"]:hover,.cta2-t a.btn[data-go="brief"]:hover{background:#C9471C;color:#fff}
 a.btn-k[data-go="brief"] .ci{color:var(--orange)}

@@ -43,16 +43,17 @@ const FX=(()=>{
       M.animate(qa(".hs"),{opacity:[0,1],scale:[0,1]},{duration:1,ease:OQ,delay:M.stagger(.15,{start:1.5})});
       if(M.scroll)M.scroll(M.animate(q(".h2-txt"),{y:[0,-50],opacity:[1,.3]},{ease:"linear"}),{target:hero,offset:["start start","end start"]});
     }
-    /* cover — glass cards rise out of a blur, giant word settles, building climbs; pointer parallax */
+    /* الواجهة الأولى: حركة قصيرة؛ كل عنصر يبدأ بالظهور خلال 0.25 ثانية وينتهي قرابة 0.6 ثانية.
+       على الجوال بلا ضبابية وبلا حركة مع التمرير. */
     const h3=root.querySelector(".hero3");const heroAnim=()=>{
-      const q=x=>h3.querySelector(x),qa=x=>[...h3.querySelectorAll(x)];
-      M.animate(q(".h3-word"),{opacity:[0,1],scale:[1.08,1]},{duration:1.4,ease:W});
-      M.animate(q(".h3-bld"),{y:[120,0],opacity:[0,1]},{duration:1.2,delay:.3,ease:OQ});
-      M.animate(qa(".h3-copy h1 .w"),{opacity:[0,1],y:[34,0],filter:["blur(10px)","blur(0px)"]},{duration:.9,ease:W,delay:M.stagger(.09,{start:.7})});
-      M.animate(qa(".h3-copy .lead,.h3-ctas"),{opacity:[0,1],y:[20,0]},{duration:.9,ease:W,delay:M.stagger(.15,{start:1.1})});
-      M.animate(q(".h3-pill"),{opacity:[0,1],x:[-40,0]},{duration:1,ease:OQ,delay:1.2});
-      M.animate(qa(".gcard"),{opacity:[0,1],y:[60,0]},{duration:1.1,ease:OQ,delay:M.stagger(.14,{start:1.25})});
-      if(M.scroll){M.scroll(M.animate(q(".h3-word"),{y:[0,-120]},{ease:"linear"}),{target:h3,offset:["start start","end start"]});
+      const q=x=>h3.querySelector(x),qa=x=>[...h3.querySelectorAll(x)],small=matchMedia("(max-width:760px)").matches;
+      M.animate(q(".h3-word"),{opacity:[0,1],scale:[1.03,1]},{duration:.55,ease:W});
+      M.animate(q(".h3-bld"),{y:[small?24:56,0],opacity:[0,1]},{duration:.5,delay:.05,ease:OQ});
+      M.animate(qa(".h3-copy h1 .w"),small?{opacity:[0,1],y:[10,0]}:{opacity:[0,1],y:[16,0],filter:["blur(3px)","blur(0px)"]},{duration:.35,ease:W,delay:M.stagger(.03,{start:.05})});
+      M.animate(qa(".h3-copy .h3-sub,.h3-copy .lead,.h3-ctas,.h3-trust"),{opacity:[0,1],y:[10,0]},{duration:.35,ease:W,delay:M.stagger(.05,{start:.15})});
+      M.animate(q(".h3-pill"),{opacity:[0,1],x:[-16,0]},{duration:.35,ease:OQ,delay:.2});
+      M.animate(qa(".gcard"),{opacity:[0,1],y:[20,0]},{duration:.35,ease:OQ,delay:M.stagger(.06,{start:.2})});
+      if(M.scroll&&!small){M.scroll(M.animate(q(".h3-word"),{y:[0,-120]},{ease:"linear"}),{target:h3,offset:["start start","end start"]});
         M.scroll(M.animate(q(".h3-bld"),{scale:[1,1.06]},{ease:"linear"}),{target:h3,offset:["start start","end start"]});}
     };
     if(h3)heroAnim();

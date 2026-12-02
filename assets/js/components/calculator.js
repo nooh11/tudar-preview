@@ -33,6 +33,9 @@ function initCalc(){
       :d>-1000?`<span>دخلك متقارب في الحالتين</span><b class="eq">والفرق في وقتك وراحة بالك من المتابعة اليومية</b>`
       :(q.vac===0&&q.late===0)?`<span>عقارك منتظم اليوم، وهذا جهد منك يُقدَّر</span><b class="eq">ومعنا يبقى بنفس الانتظام، ويرجع لك وقتك</b>`
       :`<span>باقة «${p.n}» ما تكفي لعقارك</span><b class="eq">${q.vac>0&&k<2?"تأجير الوحدات الفاضية يبقى عليك فيها. جرّب «الإدارة الشاملة» وشوف الفرق":"جرّب «الإدارة الشاملة» وشوف الفرق"}</b>`;
+    /* الشريط الصغير أسفل الشاشة على الجوال: نفس رسالة النتيجة باختصار */
+    if($("cbarT"))$("cbarT").innerHTML=d>=1000?`يوصلك معنا <b class="num" dir="ltr">+${fmt(d)}</b> ريال سنويًا`
+      :d>-1000?"دخلك متقارب في الحالتين":(q.vac===0&&q.late===0)?"عقارك منتظم اليوم":`باقة «${p.n}» ما تكفي لعقارك`;
     /* data-t: 0 كل الباقات، 1 من «التحصيل والعقود»، 2 «الإدارة الشاملة» فقط */
     let left=0;document.querySelectorAll(".who2 [data-t]").forEach(e=>{const y=k>=+e.dataset.t;e.className=y?"we":"you";e.textContent=y?"نتولاها":"عليك";if(!y)left++});
     $("kN").textContent=U===1?"عقد الوحدة":U===2?"عقدين":U+(U<=10?" عقود":" عقدًا");
@@ -48,4 +51,9 @@ function initCalc(){
   $("rec").addEventListener("click",e=>{if(e.target.closest("[data-pk-go]"))document.querySelector('[data-pk="2"]').click()});
   [u,r].forEach(i=>i.addEventListener("input",up));up();
   waBind(document.getElementById("calc"),()=>({kind:"إدارة أملاك",details:CALC_SUM,msg:CALC_MSG}));
+  /* يظهر الشريط ما دامت الأسئلة على الشاشة والنتيجة ليست عليها (يخفيه CSS عندما تكون النتيجة بجانب الأسئلة) */
+  const bar=$("cbar"),cq=document.querySelector(".cq"),cres=$("cres");
+  if(bar&&cq&&cres&&"IntersectionObserver" in window){let a=false,b=false;
+    new IntersectionObserver(es=>{es.forEach(en=>{if(en.target===cq)a=en.isIntersecting;else b=en.isIntersecting});bar.hidden=!(a&&!b)}).observe(cq);
+    new IntersectionObserver(es=>{es.forEach(en=>{b=en.isIntersecting});bar.hidden=!(a&&!b)},{rootMargin:"0px 0px -15% 0px"}).observe(cres)}
 }

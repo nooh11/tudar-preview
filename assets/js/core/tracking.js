@@ -1,6 +1,6 @@
 /* تُدار العقارات — tudar.sa
    التتبع (Google Tag Manager). كل الأحداث تُرسل إلى dataLayer، ومنها يقرأها GTM:
-     generate_lead    عند إرسال نموذج «افحص عمارتك مجانًا» (form_name: "free_inspection")
+     generate_lead    عند إرسال نموذج «أخبرنا عن عقارك» في صفحة free-inspection (form_name: "free_inspection")
      calculator_used  أول ما يغيّر الزائر أي إجابة في الحاسبة
      whatsapp_click   عند الضغط على أي زر واتساب
      phone_click      عند الضغط على أي رقم اتصال
