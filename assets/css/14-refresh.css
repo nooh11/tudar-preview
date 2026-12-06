@@ -133,7 +133,7 @@ footer .lic{opacity:.75}
 .ptiles.p3 li{min-height:120px;font-size:clamp(19px,2vw,24px)}
 @media (max-width:700px){.ptiles.p3{grid-template-columns:1fr}.ptiles.p3 li{min-height:80px}.ptiles.p3 li:last-child{grid-column:auto}}
 
-/* ---------- ما يميّزنا: الفحص والتطوير ---------- */
+/* ---------- ما يميّزنا: الدراسة والتطوير ---------- */
 #app .devsec{padding-top:24px}
 .dev-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .dev-t{display:grid;gap:16px;justify-items:start}
@@ -184,7 +184,7 @@ footer .lic{opacity:.75}
 .dev-cta .arr{font-size:18px;color:var(--burg)}
 .dev-cta:hover{background:#EEDcc6}
 
-/* ---------- النموذج: خيار الفحص والتطوير ---------- */
+/* ---------- النموذج: خيار الدراسة والتطوير ---------- */
 .choice .free{display:inline-block;margin-inline-start:8px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--orange);color:#fff;vertical-align:middle}
 .choice{grid-template-columns:1fr}
 .choice label{grid-template-columns:auto 1fr}

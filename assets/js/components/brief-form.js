@@ -2,7 +2,7 @@
    نموذج «أخبرنا عن عقارك» في صفحة free-inspection: خطوة واحدة (الخدمة، الاسم، الجوال، المدينة)،
    والتفاصيل الأخرى اختيارية داخل «تفاصيل إضافية».
    يرسل الطلب إلى Google Sheets عبر core/leads.js، وإن لم يُضبط الرابط يكمل على واتساب. */
-/* الخدمة الافتراضية «فحص وتطوير عقاري». الرابط free-inspection?svc=pm أو ?svc=mk أو ?svc=dev يختار الخدمة مسبقًا */
+/* الخدمة الافتراضية «دراسة وتطوير عقاري». الرابط free-inspection?svc=pm أو ?svc=mk أو ?svc=dev يختار الخدمة مسبقًا */
 function preSvc(){if(!window.PRESVC)window.PRESVC=new URLSearchParams(location.search).get("svc");const m={pm:"svc1",mk:"svc2",dev:"svc3"}[window.PRESVC];const r=m&&document.getElementById(m);if(r){r.checked=true;window.PRESVC=null}}
 function initForm(){
   preSvc();
