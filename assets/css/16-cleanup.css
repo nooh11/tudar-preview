@@ -98,7 +98,7 @@
 .ph-own{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin-top:16px}
 .phead .ph-own p{margin:0;font-size:16px;color:var(--ink)}
 .hx-own{text-align:center;margin:24px auto 0;font-size:16px;color:var(--ink)}
-.hx-own a{color:var(--burg);font-weight:700}
+.hx-own a{color:var(--burg);font-weight:700;white-space:nowrap} /* الرابط ما ينقسم على سطرين في الجوال */
 .cta2-b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .cta2-l{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 /* أزرار التصفية: صف للبيع والإيجار والمدن، وصف لنوع العقار */
