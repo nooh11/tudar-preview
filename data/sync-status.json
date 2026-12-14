@@ -1,9 +1,23 @@
 {
- "at": "2026-12-02T04:22:00.879Z",
+ "at": "2026-12-14T11:11:16.019Z",
  "ok": true,
- "count": 36,
+ "count": 43,
+ "changed": [
+  "data/listings.json",
+  "data/listings.js",
+  "about.html",
+  "calculator.html",
+  "contact.html",
+  "free-inspection.html",
+  "index.html",
+  "privacy.html",
+  "projects.html",
+  "property-management.html",
+  "real-estate-marketing.html",
+  "sitemap.xml"
+ ],
  "log": [
   "sheet → 200",
-  "source: sheet · 36"
+  "source: sheet · 43"
  ]
 }
