@@ -4,7 +4,7 @@
      calculator_used  أول ما يغيّر الزائر أي إجابة في الحاسبة
      whatsapp_click   عند الضغط على أي زر واتساب، ومنه إرسال نموذج واتساب في نافذة العقار والحاسبة (core/leads.js)
      phone_click      عند الضغط على أي رقم اتصال
-     consent_granted  عند موافقة الزائر على ملفات تعريف الارتباط
+     consent_granted  عند تفعيل القياس: تلقائيًا في رأس كل صفحة ما دام الزائر ما ضغط «رفض»
    ومعاملات utm_* من الرابط تُحفظ للجلسة، وتُرسل مع كل طلب عميل (انظر core/leads.js). */
 function track(ev,data){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev},data||{}))}catch(e){}}
 (()=>{

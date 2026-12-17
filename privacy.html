@@ -44,11 +44,11 @@
 <link rel="stylesheet" href="assets/css/15-seo-pages.css">
 <link rel="stylesheet" href="assets/css/16-cleanup.css">
 <!-- Google Tag Manager (GTM-K3HG7TJR). لتغيير الحاوية: استبدل المعرّف هنا وفي الجزء noscript أعلى <body>.
-     كل أكواد القياس والبكسلات (GA4 وMeta وTikTok وSnap وX) تُضاف من داخل GTM، ولا تعمل قبل موافقة الزائر. -->
+     كل أكواد القياس والبكسلات (GA4 وMeta وTikTok وSnap وX) تُضاف من داخل GTM. تعمل تلقائيًا، وتتوقف إذا ضغط الزائر «رفض» في شريط ملفات تعريف الارتباط (tdr_consent = "denied"). -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});
-try{if(localStorage.getItem("tdr_consent")==="granted"){gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});dataLayer.push({event:"consent_granted"})}}catch(e){}
+var tdrC=null;try{tdrC=localStorage.getItem("tdr_consent")}catch(e){}if(tdrC!=="denied"){gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});dataLayer.push({event:"consent_granted"})}
 (function(w,d,s,l,i){if(/^\{\{/.test(i))return;w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f)})(window,document,"script","dataLayer","GTM-K3HG7TJR");
 </script>
 <!-- End Google Tag Manager -->
@@ -96,17 +96,17 @@ try{if(localStorage.getItem("tdr_consent")==="granted"){gtag("consent","update",
   <ul>
     <li>ما تكتبه بنفسك في نماذج الموقع: الاسم، ورقم الجوال، ونوع الطلب، وبيانات العقار، والملاحظات.</li>
     <li>مصدر زيارتك إن وصلت من رابط إعلان أو حساب لنا (مثل utm_source)، لنعرف من أين وصل كل طلب.</li>
-    <li>بعد موافقتك فقط: ملفات تعريف الارتباط وأدوات القياس والإعلانات (مثل Google وMeta وTikTok وSnap وX) لقياس الزيارات وتحسين الإعلانات.</li>
+    <li>ملفات تعريف الارتباط وأدوات القياس والإعلانات (مثل Google وMeta وTikTok وSnap وX) لقياس الزيارات وتحسين الإعلانات، ما لم ترفضها.</li>
   </ul>
   <h2>لماذا نستخدمها</h2>
   <ul>
     <li>للتواصل معك بخصوص طلبك أو عقارك.</li>
-    <li>لمعرفة القنوات التي يصل منها العملاء، وتحسين الموقع والإعلانات بعد موافقتك.</li>
+    <li>لمعرفة القنوات التي يصل منها العملاء، وتحسين الموقع والإعلانات، ما لم ترفض ذلك.</li>
   </ul>
   <h2>مع من نشاركها</h2>
   <p>لا نبيع بياناتك. نستخدم مزوّدي خدمات لتشغيل الموقع وحفظ الطلبات وقياس الزيارات، ولا يحصلون إلا على ما يلزم لهذه الخدمة. وإذا اخترت التواصل على واتساب، تنتقل رسالتك عبر واتساب.</p>
   <h2>ملفات تعريف الارتباط</h2>
-  <p>أدوات القياس والإعلانات لا تعمل إلا بعد ضغطك «موافق» في شريط ملفات تعريف الارتباط. ويمكنك تغيير اختيارك في أي وقت بمسح بيانات الموقع من متصفحك.</p>
+  <p>نستخدم ملفات تعريف الارتباط وأدوات القياس والإعلانات لمعرفة مصادر الزيارات وتحسين إعلاناتنا. وإذا ضغطت «رفض» في شريط ملفات تعريف الارتباط تتوقف هذه الأدوات في متصفحك. ويمكنك تغيير اختيارك في أي وقت بمسح بيانات الموقع من متصفحك، فيظهر لك الشريط من جديد.</p>
   <h2>حقوقك</h2>
   <p>لك أن تطلب الاطلاع على بياناتك، أو تصحيحها، أو حذفها، أو سحب موافقتك، بالتواصل معنا على الجوال أو واتساب 053 497 7299.</p>
   <h2>مدة الحفظ</h2>
