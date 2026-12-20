@@ -51,7 +51,7 @@ const FX=(()=>{
       M.animate(q(".h3-bld"),{y:[small?24:56,0],opacity:[0,1]},{duration:.5,delay:.05,ease:OQ});
       M.animate(qa(".h3-copy h1 .w"),small?{opacity:[0,1],y:[10,0]}:{opacity:[0,1],y:[16,0],filter:["blur(3px)","blur(0px)"]},{duration:.35,ease:W,delay:M.stagger(.03,{start:.05})});
       M.animate(qa(".h3-copy .h3-sub,.h3-copy .lead,.h3-ctas,.h3-trust"),{opacity:[0,1],y:[10,0]},{duration:.35,ease:W,delay:M.stagger(.05,{start:.15})});
-      M.animate(q(".h3-pill"),{opacity:[0,1],x:[-16,0]},{duration:.35,ease:OQ,delay:.2});
+      if(q(".h3-pill"))M.animate(q(".h3-pill"),{opacity:[0,1],x:[-16,0]},{duration:.35,ease:OQ,delay:.2});
       M.animate(qa(".gcard"),{opacity:[0,1],y:[20,0]},{duration:.35,ease:OQ,delay:M.stagger(.06,{start:.2})});
       if(M.scroll&&!small){M.scroll(M.animate(q(".h3-word"),{y:[0,-120]},{ease:"linear"}),{target:h3,offset:["start start","end start"]});
         M.scroll(M.animate(q(".h3-bld"),{scale:[1,1.06]},{ease:"linear"}),{target:h3,offset:["start start","end start"]});}
