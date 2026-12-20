@@ -9,6 +9,9 @@ if(OLD[h]){
   if(to!==cur){location.replace(OLD[h]+location.search);return}
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 }
+/* صفحة مراجعة الرئيسية الجديدة (home-v2.html، في المعاينة فقط): من دخلها، روابط «الرئيسية» والشعار في باقي الصفحات ترجّعه لها.
+   على tudar.sa ما في home-v2، فما يتغيّر شي هناك. */
+try{const hv=sessionStorage.getItem("tdr_home");if(hv)document.querySelectorAll('a[href="./"]').forEach(a=>a.setAttribute("href",hv))}catch(e){}
 paintLogos(document);
 FX.footer();
 initPage();
