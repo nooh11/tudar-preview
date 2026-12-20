@@ -1,0 +1,153 @@
+/* تُدار العقارات — tudar.sa
+   الصفحة الرئيسية (نسخة 2): غلاف بدون صورة البرج، بوابتين، شريط أرقام، نافذة الأتعاب مع «حدّثنا عن عقارك»،
+   أسئلة شائعة، وشريط اتصال على الجوال. كل القواعد هنا خاصة بالصفحة الرئيسية فقط (body[data-page="home"]). */
+
+/* ===== الغلاف ===== */
+.hv2-card{display:contents}
+[data-page="home"] .h3-bld{display:none}
+[data-page="home"] .hv2-wa{gap:8px}
+
+/* الكمبيوتر: العنوان والأزرار في النص، وتحتها البطاقتين جنب بعض */
+@media (min-width:861px){
+  [data-page="home"] .h3-frame{height:auto;min-height:0;padding:150px 40px 44px;display:grid;justify-items:center;gap:44px}
+  [data-page="home"] .h3-copy{position:relative;top:auto;left:auto;right:auto;bottom:auto;translate:none;max-width:100%}
+  [data-page="home"] .h3-side{position:relative;left:auto;right:auto;bottom:auto;width:min(820px,100%);grid-template-columns:1fr 1fr;justify-items:stretch}
+  [data-page="home"] .h3-cards{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;direction:rtl}
+  [data-page="home"] .h3-cards .gcard{grid-column:auto;grid-row:auto}
+  [data-page="home"] .h3-copy .h3-trust{display:flex;justify-content:center}
+}
+
+/* الجوال: بطاقة عنابية فيها العنوان والزر */
+@media (max-width:860px){
+  [data-page="home"] .h3-frame{background:none;padding:0;gap:14px;border-radius:0;overflow:visible}
+  [data-page="home"] .mesh-hero,[data-page="home"] .h3-word{display:none}
+  [data-page="home"] .hv2-card{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border-radius:30px;padding:112px 24px 36px;
+    background:radial-gradient(90% 55% at 100% 100%,rgba(224,85,38,.55),transparent 65%),radial-gradient(80% 50% at 0% 0%,rgba(178,58,39,.45),transparent 60%),linear-gradient(170deg,#5E1440,#4A0A2E 60%,#350720)}
+  [data-page="home"] .hv2-card .h3-copy{position:relative;margin:0;width:auto;gap:16px;justify-items:start;text-align:start;color:#fff}
+  [data-page="home"] .hv2-card .h3-copy h1{color:#fff;font-size:clamp(32px,9.4vw,44px);line-height:1.2;text-shadow:none}
+  [data-page="home"] .hv2-card .h3-copy h1 em{color:#FFB08A}
+  [data-page="home"] .hv2-card .h3-sub{color:rgba(255,255,255,.85);opacity:1;font-size:16px;max-width:30ch}
+  [data-page="home"] .hv2-card .h3-ctas{justify-content:flex-start;margin-top:4px}
+  [data-page="home"] .hv2-card .btn-k{background:none;padding:0;gap:10px;min-height:auto}
+  [data-page="home"] .hv2-card .btn-k .bt{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:999px;background:#fff;color:var(--burg);font-size:17px}
+  [data-page="home"] .hv2-card .btn-k .ci{width:54px;height:54px;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+  [data-page="home"] .hv2-card .h3-trust{justify-content:flex-start}
+  [data-page="home"] .hv2-card .h3-trust li{background:none;border:0;padding:0;color:rgba(255,255,255,.75);font-weight:400}
+  [data-page="home"] .hv2-card .h3-trust a{color:#fff;font-weight:700}
+  [data-page="home"] .h3-side{padding-inline:0;justify-items:stretch}
+}
+
+/* ===== البوابتين: نفس الشكل، الأولى برتقالية والثانية بيضاء ===== */
+[data-page="home"] .hv2-door{align-content:end;gap:6px;min-height:190px}
+[data-page="home"] .hv2-door h3{font-size:21px}
+[data-page="home"] .hv2-door p{font-size:14px}
+[data-page="home"] .hv2-door .bico{box-shadow:0 0 0 3px #fff,0 10px 24px -10px rgba(0,0,0,.4)}
+[data-page="home"] .g-dark.hv2-door{background:radial-gradient(90% 90% at 0% 0%,rgba(255,176,138,.45),transparent 60%),linear-gradient(155deg,#E8693A,#E05526 45%,#B23A27);
+  border-color:rgba(255,255,255,.35);color:#fff;box-shadow:0 24px 50px -30px rgba(178,58,39,.7)}
+[data-page="home"] .g-dark.hv2-door .gbadge{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6)}
+[data-page="home"] .g-dark.hv2-door p{opacity:.92}
+[data-page="home"] .g-light.hv2-door{background:#fff;border:1px solid rgba(74,10,46,.12)}
+[data-page="home"] .g-light.hv2-door .gbadge{border-color:rgba(74,10,46,.22);background:var(--sand);color:var(--burg)}
+
+/* الجوال: البطاقتين فوق بعض بعرض كامل، بدل الشريط اللي يتحرك يمين ويسار */
+@media (max-width:860px){
+  [data-page="home"] .h3-cards{display:grid;grid-template-columns:1fr;gap:12px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+  [data-page="home"] .h3-cards .gcard{flex:none;min-height:0;padding:20px 84px 20px 56px;align-content:center;gap:4px}
+  [data-page="home"] .h3-cards .gcard .bico{top:50%;right:18px;translate:0 -50%;width:50px;height:50px}
+  [data-page="home"] .h3-cards .gcard .ga{top:50%;left:16px;translate:0 -50%}
+  [data-page="home"] .h3-cards .gcard:hover{transform:none}
+  [data-page="home"] .hv2-door h3{font-size:19px}
+  [data-page="home"] .hv2-door .gbadge{font-size:11px;padding:3px 10px}
+}
+
+/* ===== شريط الأرقام ===== */
+[data-page="home"] .hv2-band{padding-block:56px 8px}
+.hv2-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);
+  background:#fff;border:1px solid rgba(74,10,46,.1);border-radius:28px;box-shadow:0 24px 50px -36px rgba(74,10,46,.45)}
+.hv2-stats li{display:grid;justify-items:center;gap:4px;padding:28px 12px;text-align:center}
+.hv2-stats li+li{border-inline-start:1px solid rgba(74,10,46,.1)}
+.hv2-stats b{font-size:clamp(30px,4vw,48px);line-height:1;color:var(--burg)}
+.hv2-stats li>span{font-size:15px;font-weight:700;color:var(--muted)}
+.hv2-lic{margin:16px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+
+/* ===== الخدمات والأسئلة ===== */
+[data-page="home"] .hv2-svc{padding-top:88px}
+[data-page="home"] .hv2-faq{padding-block:96px}
+.hv2-faq .sec-head a{color:var(--burg);font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block}
+
+/* ===== نافذة واحدة: الأتعاب + «حدّثنا عن عقارك» ===== */
+[data-page="home"] .hv2-deal .fees-in{grid-template-columns:1.05fr .95fr;align-items:start;gap:44px}
+.hv2-deal .fees-t{gap:14px}
+.hv2-deal .fees-t p{margin:0}
+.hv2-deal .fees-l{width:100%;margin-top:6px}
+.hv2-calc{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45)}
+.hv2-calc:hover{text-decoration-color:#fff}
+.hv2-lead-f{background:#fff;color:var(--ink);border-radius:26px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.hv2-lead-f h3{font-size:clamp(24px,2.6vw,30px);color:var(--burg)}
+.hv2-lead-p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.hv2-ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hv2-ticks li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--burg)}
+.hv2-ticks li::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--burg);color:#fff;font-size:12px}
+.hv2-lead-f .qch button{font-size:14px;min-height:38px;padding:6px 14px}
+.hv2-lead-f .waf{gap:12px}
+.hv2-lead-f .btn{background:var(--orange);color:#fff}
+.hv2-lead-f .btn:hover{background:#C9471C}
+.hv2-alt{margin:0;font-size:14px;color:var(--muted);text-align:center}
+.hv2-alt a{color:var(--burg);font-weight:700}
+
+/* ===== الجوال: شريط اتصال ثابت، ومسافات أصغر ===== */
+@media (max-width:860px){
+  [data-page="home"] .hv2-deal .fees-in{grid-template-columns:1fr;gap:26px}
+  .hv2-lead-f{padding:20px}
+  .hv2-lead-f .waf-f{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  [data-page="home"] .hv2-band{padding-block:28px 0}
+  .hv2-stats{border-radius:22px}
+  .hv2-stats li{padding:18px 4px}
+  .hv2-stats li>span{font-size:12px;line-height:1.4}
+  [data-page="home"] .hv2-svc{padding-top:56px}
+  [data-page="home"] .hv2-faq{padding-block:56px}
+}
+
+/* الكمبيوتر: مسافة ثابتة تحت الأيقونة حتى ما تركب على الشارة، والسهمين بنفس الحجم */
+@media (min-width:861px){
+  [data-page="home"] .h3-cards .hv2-door{min-height:0;padding:96px 26px 24px;align-content:end}
+  [data-page="home"] .h3-cards .hv2-door .bico{top:22px;right:22px}
+  [data-page="home"] .h3-cards .hv2-door .ga{top:26px;left:22px;width:40px;height:40px}
+}
+
+/* الجوال: زر «كلمنا واتساب» في الغلاف، بإطار أبيض تحت زر الدراسة */
+@media (max-width:860px){
+  [data-page="home"] .hv2-card .h3-ctas{flex-wrap:wrap;gap:12px}
+  [data-page="home"] .hv2-card .hv2-wa{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);min-height:48px;padding:0 22px}
+}
+
+/* ===== «قبل تُدار، وبعد تُدار»: كل سطر بطاقة — المشكلة فوق بالرمادي، والحل تحتها بالعنابي ===== */
+[data-page="home"] .ba2{background:none;border:0;box-shadow:none;padding:0;overflow:visible;border-radius:0;max-width:1080px;margin-inline:auto}
+[data-page="home"] .ba2-h{display:none}
+[data-page="home"] .ba2-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+[data-page="home"] .ba2-l li{position:relative;display:flex;flex-direction:column;gap:0;padding:0;border:1px solid rgba(74,10,46,.1);border-radius:24px;background:#fff;overflow:hidden;
+  box-shadow:0 20px 44px -34px rgba(74,10,46,.5)}
+[data-page="home"] .ba2-l .b4,[data-page="home"] .ba2-l .af{display:flex;align-items:flex-start;gap:10px;margin:0;border-radius:0;font-size:15px;line-height:1.6}
+[data-page="home"] .ba2-l .b4{background:#FBF6F1;color:var(--muted);font-weight:400;padding:18px 20px 16px;border-bottom:1px dashed rgba(74,10,46,.14)}
+[data-page="home"] .ba2-l .af{flex:1;background:#fff;color:var(--burg);font-weight:700;font-size:17px;padding:18px 20px 22px}
+[data-page="home"] .ba2-l .b4::before,[data-page="home"] .ba2-l .af::before{flex:none;position:static;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700;margin-top:1px}
+[data-page="home"] .ba2-l .b4::before{content:"×";background:rgba(154,59,30,.1);color:#9A3B1E}
+[data-page="home"] .ba2-l .af::before{content:"✓";background:var(--orange);color:#fff}
+/* سهم صغير بين المشكلة والحل */
+[data-page="home"] .ba2-l .af{position:relative}
+[data-page="home"] .ba2-l .af::after{content:"";position:absolute;top:-7px;inset-inline-start:26px;width:12px;height:12px;background:#fff;border-top:1px dashed rgba(74,10,46,.14);border-inline-start:1px dashed rgba(74,10,46,.14);transform:rotate(45deg)}
+[data-page="home"] .ba2-l li:hover{border-color:rgba(224,85,38,.35)}
+@media (max-width:960px){[data-page="home"] .ba2-l{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){
+  [data-page="home"] .ba2-l{grid-template-columns:1fr;gap:12px}
+  [data-page="home"] .ba2-l .b4{padding:14px 16px 12px;font-size:14px}
+  [data-page="home"] .ba2-l .af{padding:14px 16px 16px;font-size:16px}
+  [data-page="home"] .ba2-l .af::after{inset-inline-start:22px}
+}
+
+/* ===== صفحة بدون تشتت: كل أزرار «اطلب دراسة مجانية» توصل لنافذة التواصل في آخر الصفحة ===== */
+[data-page="home"] .hv2-deal{padding-bottom:24px}
+[data-page="home"] #start{scroll-margin-top:100px}
+[data-page="home"] .hv2-faq{padding-block:72px 110px}

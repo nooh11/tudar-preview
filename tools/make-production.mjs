@@ -15,7 +15,7 @@ import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || 'dist');
-const SKIP = new Set(['.git', '.github', 'tools', '_templates', 'README.md', '.nojekyll', 'robots.production.txt', 'node_modules', 'home-v2.html', path.basename(OUT)]);   // home-v2.html: صفحة مراجعة للإدارة، ما تنزل الإنتاج
+const SKIP = new Set(['.git', '.github', 'tools', '_templates', 'README.md', '.nojekyll', 'robots.production.txt', 'node_modules', 'home-v2.html', 'review', path.basename(OUT)]);   // home-v2.html وreview/: نسخة مراجعة للإدارة، ما تنزل الإنتاج
 const SKIP_FILES = new Set(['data/sync-status.json']);
 
 fs.rmSync(OUT, {recursive: true, force: true});
