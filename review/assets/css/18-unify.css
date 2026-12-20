@@ -1,0 +1,63 @@
+/* تُدار العقارات — tudar.sa
+   18: توحيد الموقع كله. يُحمَّل آخر شي في كل الصفحات.
+   - بطاقة واحدة: خلفية بيضاء، حد خفيف، ظل واحد، زوايا 22.
+   - ما في شرائط تتحرك يمين ويسار على الجوال: كل البطاقات تنزل تحت بعض.
+   - بطاقة ختام واحدة («اطلب دراسة مجانية» + واتساب) بدل صورة البرج.
+   - أسفل موقع أقصر بدون تكرار. */
+
+:root{
+  --card:#fff;
+  --card-b:rgba(74,10,46,.09);
+  --shadow:0 18px 40px -30px rgba(74,10,46,.45);
+  --shadow-h:0 26px 54px -30px rgba(74,10,46,.55);
+  --burg-grad:radial-gradient(90% 70% at 100% 100%,rgba(224,85,38,.5),transparent 65%),radial-gradient(70% 60% at 0% 0%,rgba(178,58,39,.4),transparent 60%),linear-gradient(165deg,#5E1440,#4A0A2E 60%,#350720);
+}
+
+/* ===== البطاقات: شكل واحد في كل الصفحات ===== */
+.feat>div,.who>div,.hid>div,.vals>div,.cbox,.split>a,.card,.kpi,.dash,.cmp-tbl,.vs,.calc-in,.calc-out,.form-main,.form-side,.cycle>div,.steps>div,.mdl>div,.ctile,.choice label,.sum,.near div,.fin{
+  background:var(--card)!important;border:1px solid var(--card-b)!important;box-shadow:var(--shadow)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card:hover,.split>a:hover,.feat>div:hover,.who>div:hover,.cbox:hover{transform:translateY(-4px);background:var(--card)!important;box-shadow:var(--shadow-h)!important}
+/* البطاقات الداكنة داخل الأقسام الداكنة تبقى داكنة */
+.dark .steps>div,.calc-sec .calc-out{box-shadow:var(--shadow)!important}
+
+/* ===== الجوال: لا شرائط أفقية مقصوصة ===== */
+@media (max-width:760px){
+  .feat,.who,.hid,.vals,.steps,.split,.contact-g,.grid3{display:grid!important;grid-template-columns:1fr;gap:12px;overflow:visible;scroll-snap-type:none;margin-inline:0;padding-inline:0;padding-bottom:0}
+  .cycle{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;scroll-snap-type:none;margin-inline:0;padding-inline:0;padding-bottom:0}
+  .feat>*,.who>*,.hid>*,.vals>*,.steps>*,.split>*,.contact-g>*,.grid3>*,.cycle>*{flex:none;min-width:0;scroll-snap-align:none}
+  .cycle>div{padding:14px 30px 14px 12px;gap:8px}
+  .cycle>div::before{top:10px;inset-inline-end:11px;font-size:12px}
+  .cycle b{font-size:14px;line-height:1.4}
+}
+
+/* ===== بطاقة الختام: نفس ألوان غلاف الرئيسية، بدون صور ===== */
+.cta-v2{padding-block:24px 96px}
+.cta-v2 .wrap>.cta3{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.3fr auto;align-items:center;gap:32px;
+  padding:52px 56px;border-radius:32px;background:var(--burg-grad);color:#fff;text-align:start;box-shadow:0 30px 60px -36px rgba(74,10,46,.7)}
+.cta3-t{display:grid;gap:12px;justify-items:start}
+.cta3-t .eyebrow{color:#FFB08A}
+.cta3-t h2{color:#fff;font-size:clamp(28px,3.4vw,42px);line-height:1.25;margin:0}
+.cta3-t p{margin:0;color:rgba(255,255,255,.85);font-size:17px;line-height:1.7;max-width:44ch}
+.cta3-a{display:grid;gap:12px;justify-items:stretch;min-width:240px}
+.cta3-a .btn{justify-content:center;min-height:54px}
+.cta3-a .btn-w{background:#fff;color:var(--burg)}
+.cta3-a .btn-w:hover{background:var(--sand)}
+.cta3-a .cta3-wa{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.cta3-a .cta3-wa:hover{box-shadow:inset 0 0 0 1.5px #fff}
+@media (max-width:760px){
+  .cta-v2{padding-block:8px 64px}
+  .cta-v2 .wrap>.cta3{grid-template-columns:1fr;padding:34px 22px;gap:22px;border-radius:26px}
+  .cta3-a{min-width:0}
+}
+
+/* ===== أسفل الموقع: أقصر، وكل معلومة مرة وحدة ===== */
+.foot-brand{display:grid;gap:14px;align-content:start}
+.foot-brand p{margin:0;font-size:15px;max-width:260px;line-height:1.7}
+.foot-b{justify-content:space-between!important;align-items:center}
+.foot-b a{color:inherit}
+.foot-b>a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){
+  .foot-brand{grid-column:1/-1}
+  .foot-b{justify-content:center!important;text-align:center}
+}
