@@ -134,3 +134,20 @@
 
 /* ظل أخف للبطاقتين حتى ما ينقص عند طرف الشاشة */
 [data-page="home"] .h3-cards .gcard.hv2-door{box-shadow:0 14px 22px -20px rgba(74,10,46,.5)}
+
+/* ===== التذييل: مختصر على الجوال (الشعار والرقم، 9 روابط قصيرة، سطر الرخصة) ===== */
+footer{padding-block:24px 20px}
+footer .f-lines{display:none}
+footer .foot{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;align-items:center}
+footer .foot>div:not(:first-child){display:contents}
+footer .foot>div:first-child{order:1;display:block!important;padding-bottom:10px}
+footer .foot>div:first-child [data-logo]{width:68px!important}
+footer .foot>div:first-child p,footer .foot h4{display:none}
+footer .foot a{order:3;padding-block:9px;font-size:14px;white-space:nowrap}
+footer .foot a[href^="tel:"]{order:2;grid-column:2/4;justify-self:end;font-size:16px;font-weight:700;color:#fff;padding-bottom:19px}
+footer .foot a[href^="property-management-"],footer .foot a[data-waq],footer .foot a[target] bdi{display:none}
+footer .foot a[href="privacy"]{display:none}
+footer .foot-b{margin-top:10px;padding-top:14px;padding-inline-end:64px;gap:2px 14px;justify-content:flex-start;align-items:center;font-size:12.5px}
+footer .foot-b .lic{order:3;flex-basis:100%}
+footer .foot-b a[href="privacy"]{color:inherit;padding-block:4px;text-underline-offset:3px}
+@media (max-width:350px){footer .foot{gap:0 8px}footer .foot a{font-size:13px}footer .foot-b{font-size:11.5px}}
