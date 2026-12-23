@@ -2,9 +2,8 @@
    غلاف الجوال في الرئيسية: بطاقة عنابية فيها العبارة والزر والرخصة، والمبنى أسفلها، وشريط الخدمات تحت البطاقة.
    الكمبيوتر ما يتغيّر. لإلغاء هذا الغلاف: احذف سطر هذا الملف من index.html */
 .cv-card{display:contents}
-.cv-m{display:none}
 @media (max-width:860px){
-  [data-page="home"] .cv-d,[data-page="home"] .cv-card .btn-l,[data-page="home"] .cv-card .h3-trust li+li{display:none}
+  [data-page="home"] .cv-card .btn-l,[data-page="home"] .cv-card .h3-trust li+li{display:none}
   [data-page="home"] .h3-frame{background:none;padding:0;gap:14px;border-radius:0;overflow:visible}
   [data-page="home"] .mesh-hero,[data-page="home"] .h3-word{display:none}
   [data-page="home"] .cv-card{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:30px;padding:116px 24px 0;
@@ -23,8 +22,7 @@
   [data-page="home"] .cv-card .h3-bld{order:2;align-self:center;width:calc(100% + 68px);max-width:640px;height:auto;margin:44px -34px 0}
   [data-page="home"] .h3-side{padding-inline:0}
   [data-page="home"] .h3-pill{background:rgba(255,255,255,.75);border-color:#fff}
-  [data-page="home"] .h3-cards .g-dark{background:linear-gradient(155deg,#6A1A48,#4A0A2E 70%)}
-  [data-page="home"] .h3-cards .gcard{box-shadow:none}
-  [data-page="home"] .h3-cards{margin-inline:-8px;padding-inline:8px;scroll-padding-inline:8px}
+  [data-page="home"] .h3-side{justify-items:stretch}
+  [data-page="home"] .h3-pill{justify-self:center}
 }
 @media (max-width:350px){[data-page="home"] .h3-pill .bico:nth-child(n+4){display:none}[data-page="home"] .cv-card{padding-inline:18px}[data-page="home"] .cv-card .cv-m{padding-inline:20px;font-size:16px}}
