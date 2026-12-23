@@ -1,0 +1,30 @@
+/* تُدار العقارات — tudar.sa
+   غلاف الجوال في الرئيسية: بطاقة عنابية فيها العبارة والزر والرخصة، والمبنى أسفلها، وشريط الخدمات تحت البطاقة.
+   الكمبيوتر ما يتغيّر. لإلغاء هذا الغلاف: احذف سطر هذا الملف من index.html */
+.cv-card{display:contents}
+.cv-m{display:none}
+@media (max-width:860px){
+  [data-page="home"] .cv-d,[data-page="home"] .cv-card .btn-l,[data-page="home"] .cv-card .h3-trust li+li{display:none}
+  [data-page="home"] .h3-frame{background:none;padding:0;gap:14px;border-radius:0;overflow:visible}
+  [data-page="home"] .mesh-hero,[data-page="home"] .h3-word{display:none}
+  [data-page="home"] .cv-card{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:30px;padding:116px 24px 0;
+    background:radial-gradient(70% 45% at 100% 88%,rgba(224,85,38,.6),transparent 70%),radial-gradient(80% 40% at 0% 0%,rgba(178,58,39,.5),transparent 60%),linear-gradient(170deg,#5E1440,#4A0A2E 60%,#350720)}
+  [data-page="home"] .cv-card .h3-copy{order:1;z-index:1;margin:0;width:auto;gap:18px;justify-items:start;text-align:start}
+  [data-page="home"] .cv-card h1{color:#fff;font-size:clamp(26px,9vw,56px);line-height:1.28;text-shadow:none}
+  [data-page="home"] .cv-card h1 em{color:#FFB08A}
+  [data-page="home"] .cv-card .h3-sub{max-width:30ch;font-size:clamp(16px,4.4vw,20px);line-height:1.65;color:#fff;opacity:.85}
+  [data-page="home"] .cv-card .h3-ctas{justify-content:flex-start;margin-top:6px}
+  [data-page="home"] .cv-card .btn-k,[data-page="home"] .cv-card .btn-k:hover{background:none;box-shadow:none;padding:0;gap:12px;min-height:0}
+  [data-page="home"] .cv-card .cv-m{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:#fff;color:var(--burg);font-size:18px;font-weight:700;white-space:nowrap}
+  [data-page="home"] .cv-card .btn-k .ci{flex:none;width:56px;height:56px;margin:0;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+  [data-page="home"] .cv-card .h3-trust{justify-content:flex-start}
+  [data-page="home"] .cv-card .h3-trust li{background:none;border:0;padding:0;font-size:14px;font-weight:400;color:rgba(255,255,255,.8)}
+  [data-page="home"] .cv-card .h3-trust a{color:#fff;font-weight:700}
+  [data-page="home"] .cv-card .h3-bld{order:2;align-self:center;width:calc(100% + 68px);max-width:640px;height:auto;margin:44px -34px 0}
+  [data-page="home"] .h3-side{padding-inline:0}
+  [data-page="home"] .h3-pill{background:rgba(255,255,255,.75);border-color:#fff}
+  [data-page="home"] .h3-cards .g-dark{background:linear-gradient(155deg,#6A1A48,#4A0A2E 70%)}
+  [data-page="home"] .h3-cards .gcard{box-shadow:none}
+  [data-page="home"] .h3-cards{margin-inline:-8px;padding-inline:8px;scroll-padding-inline:8px}
+}
+@media (max-width:350px){[data-page="home"] .h3-pill .bico:nth-child(n+4){display:none}[data-page="home"] .cv-card{padding-inline:18px}[data-page="home"] .cv-card .cv-m{padding-inline:20px;font-size:16px}}
