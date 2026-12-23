@@ -130,7 +130,7 @@
 .cta2-t .btn-w,.cta2-t .btn-w:hover{background:#fff;color:var(--burg)}
 .cta2-t .btn{min-height:54px;width:100%;max-width:360px}
 .cta2-wa,.cta2-wa:hover{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
-/* الجوال: كل شي في الوسط. الزران جنب بعض إذا وسعت الشاشة، وتحت بعض إذا ضاقت.
+/* الجوال: كل شي في الوسط. الزران فوق بعض بنفس العرض.
    المبنى داخل الصورة مزاح 7% لليمين، فنعوّضها حتى يكون في وسط البطاقة */
 @media (max-width:760px){
   .cta-band .wrap>.cta2{grid-template-columns:minmax(0,1fr)}
@@ -138,7 +138,7 @@
   .cta2-t h2,.cta2-t p{flex:0 0 100%;max-width:100%;margin:0;text-wrap:balance}
   .cta2-t p{font-size:17px;line-height:1.7;margin-bottom:10px}
   .cta2-b{display:contents}
-  .cta2-t .btn{flex:1 1 200px;width:auto;max-width:none;justify-content:center;white-space:nowrap;padding-inline:14px;font-size:17px}
+  .cta2-t .btn{flex:0 1 100%;width:100%;max-width:420px;justify-content:center;white-space:nowrap;padding-inline:14px;font-size:17px}
   .cta2-p{justify-self:center;margin-inline:0;width:112%;max-width:620px;translate:-7% 0}
 }
 .nextp{display:none}
@@ -146,19 +146,21 @@
 /* ظل أخف للبطاقتين حتى ما ينقص عند طرف الشاشة */
 [data-page="home"] .h3-cards .gcard.hv2-door{box-shadow:0 14px 22px -20px rgba(74,10,46,.5)}
 
-/* ===== التذييل: مختصر على الجوال (الشعار والرقم، 9 روابط قصيرة، سطر الرخصة) ===== */
+/* ===== التذييل: مختصر على الجوال (الشعار يسار والوصف يمين، 9 روابط قصيرة، زر الاتصال، سطر الرخصة) ===== */
 footer{padding-block:24px 20px}
 footer .f-lines{display:none}
-footer .foot{transform:none!important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;align-items:center}
+footer .foot{transform:none!important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;align-items:center;max-width:460px;margin-inline:auto}
 footer .foot>div:not(:first-child){display:contents}
-footer .foot>div:first-child{order:1;display:block!important;padding-bottom:10px}
-footer .foot>div:first-child [data-logo]{width:68px!important}
-footer .foot>div:first-child p,footer .foot h4{display:none}
-footer .foot a{order:3;padding-block:9px;font-size:14px;white-space:nowrap}
-footer .foot a[href^="tel:"]{order:2;grid-column:2/4;justify-self:end;font-size:16px;font-weight:700;color:#fff;padding-bottom:19px}
+footer .foot>div:first-child{order:1;grid-column:1/-1;display:flex!important;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:20px!important;padding-bottom:14px}
+footer .foot>div:first-child p{max-width:200px;margin:0;font-size:14px!important;line-height:1.7}
+footer .foot>div:first-child [data-logo]{flex:none;width:72px!important}
+footer .foot h4{display:none}
+footer .foot a{order:2;text-align:center;padding-block:9px;font-size:14px;white-space:nowrap}
+footer .foot a[href^="tel:"]{order:3;grid-column:1/-1;justify-self:stretch;margin-top:10px;padding-block:11px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);font-size:16px;font-weight:700;color:#fff}
+footer .foot a[href^="tel:"]::before{content:"اتصل بنا";margin-inline-end:10px;font-weight:500}
 footer .foot a[href^="property-management-"],footer .foot a[data-waq],footer .foot a[target] bdi{display:none}
 footer .foot a[href="privacy"]{display:none}
-footer .foot-b{margin-top:10px;padding-top:14px;padding-inline-end:64px;gap:2px 14px;justify-content:flex-start;align-items:center;font-size:12.5px}
+footer .foot-b{margin-top:18px;padding-top:14px;padding-inline-end:64px;gap:2px 14px;justify-content:flex-start;align-items:center;font-size:12.5px}
 footer .foot-b .lic{order:3;flex-basis:100%}
 footer .foot-b a[href="privacy"]{color:inherit;padding-block:4px;text-underline-offset:3px}
 @media (max-width:350px){footer .foot{gap:0 8px}footer .foot a{font-size:13px}footer .foot-b{font-size:11.5px}}
