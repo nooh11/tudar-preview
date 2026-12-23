@@ -138,7 +138,7 @@
 /* ===== التذييل: مختصر على الجوال (الشعار والرقم، 9 روابط قصيرة، سطر الرخصة) ===== */
 footer{padding-block:24px 20px}
 footer .f-lines{display:none}
-footer .foot{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;align-items:center}
+footer .foot{transform:none!important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;align-items:center}
 footer .foot>div:not(:first-child){display:contents}
 footer .foot>div:first-child{order:1;display:block!important;padding-bottom:10px}
 footer .foot>div:first-child [data-logo]{width:68px!important}
