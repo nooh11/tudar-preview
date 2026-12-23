@@ -10,6 +10,7 @@ const KINDS=["استفسار عام","إدارة أملاك","تسويق عقا�
 /* يرسل سطرًا للجدول */
 function lead(kind,name,phone,details,prop){
   if(!LEAD_URL)return false;
+  try{localStorage.setItem("tdr_pop","sent")}catch(e){}   /* من أرسل رقمه لا تطلع له نافذة «نتصل بك» */
   /* الجوال بمسافات (059 173 4948) حتى يبقى نصًّا في الجدول ولا يضيع الصفر */
   const ph=(phone||"").replace(/^(\d{3})(\d{3})(\d{4})$/,"$1 $2 $3");
   const body=JSON.stringify({kind,name:name||"",phone:ph,prop:prop||"",details:(details||"").slice(0,600),...utmData()});   /* utm_*: مصدر الزيارة (core/tracking.js) */

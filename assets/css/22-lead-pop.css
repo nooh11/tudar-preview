@@ -1,0 +1,18 @@
+/* تُدار العقارات — tudar.sa
+   22: نافذة «نتصل بك» (assets/js/components/lead-pop.js): أسفل الشاشة على الجوال، وبطاقة صغيرة في الزاوية على الكمبيوتر. */
+.lpop{position:fixed;z-index:80;inset-inline-start:20px;bottom:max(20px,env(safe-area-inset-bottom,0px));width:min(372px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;
+  display:grid;gap:12px;padding:24px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 24px 60px -20px rgba(74,10,46,.45),0 0 0 1px rgba(74,10,46,.08);animation:lpop .35s cubic-bezier(.22,1,.36,1)}
+.lpop h2{margin:0;padding-inline-end:40px;font-size:22px;line-height:1.4;color:var(--burg);text-align:start}
+.lpop h2:focus{outline:none}
+.lpop p{margin:0;font-size:15px;line-height:1.7;color:var(--muted)}
+.lpop small{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.lpop small a{color:inherit}
+.lpop .waf-f{grid-template-columns:1fr}
+.lpop .waf .btn{min-height:50px;justify-content:center}
+.lpop-x{position:absolute;inset-inline-end:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(74,10,46,.07);color:var(--burg);font-size:24px;line-height:1;cursor:pointer}
+@keyframes lpop{from{opacity:0;transform:translateY(24px)}}
+@media (max-width:700px){
+  .lpop{inset-inline:10px;width:auto;bottom:max(10px,env(safe-area-inset-bottom,0px));padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.lpop{animation:none}}
+@media print{.lpop{display:none}}
