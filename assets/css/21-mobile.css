@@ -160,6 +160,7 @@ footer .foot a[href^="tel:"]{order:3;grid-column:1/-1;justify-self:stretch;margi
 footer .foot a[href^="tel:"]::before{content:"اتصل بنا";margin-inline-end:10px;font-weight:500}
 footer .foot a[href^="property-management-"],footer .foot a[data-waq],footer .foot a[target] bdi{display:none}
 footer .foot a[href="privacy"]{display:none}
+footer .foot a[href="calculator"]{display:none} /* الحاسبة موجودة في القائمة، ومكانها هنا للمدونة: 9 روابط في 3 صفوف كاملة */
 footer .foot-b{margin-top:18px;padding-top:14px;padding-inline-end:64px;gap:2px 14px;justify-content:flex-start;align-items:center;font-size:12.5px}
 footer .foot-b .lic{order:3;flex-basis:100%}
 footer .foot-b a[href="privacy"]{color:inherit;padding-block:4px;text-underline-offset:3px}
