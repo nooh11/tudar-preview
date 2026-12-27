@@ -42,10 +42,12 @@ function waBind(root,info,counted){
 }
 
 /* زر الواتساب العائم وروابط الواتساب العامة (data-waq): نافذة صغيرة تسأل الاسم والجوال ونوع الاستفسار */
+/* data-waq="توثيق عقد إيجار تجاري": موضوع محدد، فلا نسأل عن نوع الاستفسار، ويُكتب الموضوع في «التفاصيل» وفي الرسالة */
 function waQuick(opener){
+  const topic=opener.dataset.waq||"";
   const m=document.createElement("div");m.className="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","wqT");
-  m.innerHTML=`<div class="sheet wq"><div class="bd"><button class="x" aria-label="إغلاق">×</button><h3 id="wqT" style="font-size:24px;color:var(--burg)">كلمنا على واتساب</h3><p style="color:var(--muted)">وش تبي تستفسر عنه؟ اكتب رقمك وتنفتح لك رسالة جاهزة.</p>${waForm("wafQ","افتح واتساب",true)}</div></div>`;
-  waBind(m,k=>({kind:k,details:"",msg:`أبي أستفسر عن: ${k}.`}),true);
+  m.innerHTML=`<div class="sheet wq"><div class="bd"><button class="x" aria-label="إغلاق">×</button><h3 id="wqT" style="font-size:24px;color:var(--burg)">كلمنا على واتساب</h3><p style="color:var(--muted)">${topic?`اكتب رقمك وتنفتح لك رسالة جاهزة بطلب ${topic}.`:"وش تبي تستفسر عنه؟ اكتب رقمك وتنفتح لك رسالة جاهزة."}</p>${waForm("wafQ","افتح واتساب",!topic)}</div></div>`;
+  waBind(m,k=>({kind:k,details:topic,msg:topic?`طلبي: ${topic}.`:`أبي أستفسر عن: ${k}.`}),true);
   mountModal(m,opener);
 }
 document.addEventListener("click",e=>{

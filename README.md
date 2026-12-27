@@ -9,6 +9,7 @@
 |---|---|
 | `/` | `index.html` |
 | `/property-management` | `property-management.html` |
+| `/commercial-lease-documentation` | `commercial-lease-documentation.html` |
 | `/real-estate-marketing` | `real-estate-marketing.html` |
 | `/projects` | `projects.html` |
 | `/calculator` | `calculator.html` |

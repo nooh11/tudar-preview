@@ -46,6 +46,7 @@ for (const f of htmls) {
     if (!/<title>[^<]+<\/title>/.test(h)) errors.push(`${rel}: بلا title`);
     if (!/<meta name="description" content="[^"]+">/.test(h)) errors.push(`${rel}: بلا description`);
     if (!/<link rel="canonical" href="https:\/\/tudar\.sa[^"]*">/.test(h)) errors.push(`${rel}: بلا canonical`);
+    if (h.includes('[السعر]')) errors.push(`${rel}: السعر ما انكتب`);
     const h1 = (h.match(/<h1[\s>]/g) || []).length;
     if (h1 !== 1) errors.push(`${rel}: عدد H1 = ${h1}`);
   }
