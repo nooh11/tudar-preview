@@ -1,8 +1,8 @@
 /* تُدار العقارات — tudar.sa
    تسجيل العملاء في Google Sheets: «قاعدة عملاء تُدار العقارات» (ورقة «العملاء»)
-   الجدول يحفظ فقط: الاسم، الجوال، نوع الطلب، العقار (إن كان الاستفسار عن عرض)، التفاصيل.
+   الجدول يحفظ فقط: الاسم، الجوال، نوع الطلب، المصدر (من أي إعلان أو موقع)، العقار (إن كان الاستفسار عن عرض)، التفاصيل.
    أنواع الطلب: عقار من مشاريعنا / إدارة أملاك / تسويق عقاري / دراسة وتطوير عقاري / استفسار عام
-   الشرح الكامل: docs/google-sheets-setup.md */
+   كود الجدول نفسه (Apps Script) خارج هذا المستودع: يكتب السطر ويرسل تنبيهًا بالإيميل مع كل طلب. */
 const LEAD_URL="https://script.google.com/macros/s/AKfycbxeeGfi3iBwic2Rm7YyoqgGYTMo-ZGVj5OpI7cyf8p3vNxee1n2nw62LUBmywOFFaDycg/exec";
 const WA_NUM="966534977299";
 const KINDS=["استفسار عام","إدارة أملاك","تسويق عقاري","دراسة وتطوير عقاري"];
@@ -13,7 +13,7 @@ function lead(kind,name,phone,details,prop){
   try{localStorage.setItem("tdr_pop","sent")}catch(e){}   /* من أرسل رقمه لا تطلع له نافذة «نتصل بك» */
   /* الجوال بمسافات (059 173 4948) حتى يبقى نصًّا في الجدول ولا يضيع الصفر */
   const ph=(phone||"").replace(/^(\d{3})(\d{3})(\d{4})$/,"$1 $2 $3");
-  const body=JSON.stringify({kind,name:name||"",phone:ph,prop:prop||"",details:(details||"").slice(0,600),...utmData()});   /* utm_*: مصدر الزيارة (core/tracking.js) */
+  const body=JSON.stringify({kind,name:name||"",phone:ph,prop:prop||"",details:(details||"").slice(0,600),...utmData()});   /* utm_* وsrc_*: مصدر الزيارة (core/tracking.js) */
   try{
     if(navigator.sendBeacon&&navigator.sendBeacon(LEAD_URL,new Blob([body],{type:"text/plain"})))return true;
     fetch(LEAD_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body});return true;
