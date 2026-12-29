@@ -1,23 +1,33 @@
 {
- "at": "2026-12-14T11:11:16.019Z",
+ "at": "2026-12-29T07:34:36.014Z",
  "ok": true,
- "count": 43,
+ "count": 38,
  "changed": [
   "data/listings.json",
   "data/listings.js",
   "about.html",
+  "blog.html",
   "calculator.html",
+  "commercial-lease-documentation.html",
   "contact.html",
   "free-inspection.html",
+  "how-to-price-apartment-rent.html",
   "index.html",
   "privacy.html",
   "projects.html",
+  "property-management-dammam.html",
+  "property-management-fees.html",
+  "property-management-jubail.html",
+  "property-management-khobar.html",
   "property-management.html",
   "real-estate-marketing.html",
+  "self-manage-or-property-manager.html",
+  "tenant-not-paying-rent.html",
+  "who-pays-rental-maintenance.html",
   "sitemap.xml"
  ],
  "log": [
   "sheet → 200",
-  "source: sheet · 43"
+  "source: sheet · 38"
  ]
 }
