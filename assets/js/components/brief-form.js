@@ -27,6 +27,7 @@ function initForm(){
     const data={name:nm,phone:ph,service:svc,ptype:val("ptype"),city:val("pcity"),hood:val("phood"),units:val("punits"),time:val("ctime"),details:val("pnote")};
     const place=`${data.ptype?data.ptype+" في ":""}${data.city}${data.hood?"، "+data.hood:""}`;
     const sent=lead(svc,nm,ph,[place,data.units?"الوحدات: "+data.units:"",data.details,data.time?"أفضل وقت: "+data.time:""].filter(Boolean).join(" · "));
+    if(sent)dcLead("free_inspection",svc);
     track("generate_lead",{form_name:"free_inspection",service:svc,lead_saved:!!sent,...utmData()});
     const waTxt=`السلام عليكم، أنا ${nm}.\nالخدمة: ${svc}\nالعقار: ${place}${data.units?"\nعدد الوحدات: "+data.units:""}${data.details?"\nتفاصيل: "+data.details:""}\nجوالي: ${ph}${data.time?`، وأفضل وقت للتواصل ${data.time}`:""}.`;
     const wa="https://wa.me/966534977299?text="+encodeURIComponent(waTxt);

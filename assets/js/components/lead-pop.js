@@ -30,6 +30,7 @@
       f.querySelector(".waf-e").hidden=ok;f.p.setAttribute("aria-invalid",!ok);if(!ok){f.p.focus();return}
       const sent=lead(kind,n,ph,`نافذة «نتصل بك» · ${title}`);
       if(!sent){openWa(`السلام عليكم${n?"، أنا "+n:""}.\nأبي تتصلون بي بخصوص عقاري.\nجوالي: ${ph}`);close();return}
+      dcLead("lead_popup",kind);
       track("generate_lead",{form_name:"lead_popup",service:kind,page,lead_saved:true,...utmData()});
       b.querySelector("h2").textContent="وصلنا رقمك";b.querySelector("p").textContent=`نتواصل معك خلال يوم عمل على ${ph}.`;
       f.remove();b.querySelector("small").remove();b.querySelector("h2").focus();

@@ -29,13 +29,14 @@ const esc_=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const noteHTML=s=>{const l=noteLines(s);return l.length?`<div class="ls-note">${l.map(t=>`<p>${esc_(t)}</p>`).join("")}</div>`:""};
 const dealTxt=x=>x.type==="rent"?"للإيجار":"للبيع";
 /* نوع الطلب في جدول العملاء يبقى «عقار من مشاريعنا» كما هو، حتى لا تتأثر تصفية الجدول */
-const unitLead=x=>({kind:"عقار من مشاريعنا",prop:`${x.t} (${dealTxt(x)}) · ${lsPlace(x)}`,details:`رقم الإعلان ${x.id} · https://sa.aqar.fm/ad/${x.id}`,msg:decodeURIComponent(lsWa(x).split("text=")[1]).replace(/^السلام عليكم،\s*/,"")});
+const unitLead=x=>({listing:x,kind:"عقار من مشاريعنا",prop:`${x.t} (${dealTxt(x)}) · ${lsPlace(x)}`,details:`رقم الإعلان ${x.id} · https://sa.aqar.fm/ad/${x.id}`,msg:decodeURIComponent(lsWa(x).split("text=")[1]).replace(/^السلام عليكم،\s*/,"")});
 function openDetail(id,opener){
   const x=L.find(i=>i.id===id);if(!x)return;
   const m=document.createElement("div");m.className="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","mdT");
   m.innerHTML=`<div class="sheet"><div class="ph" style="position:relative">${lsPhoto(x,true)}<span class="badge ${x.type==='rent'?'':'b'}">${dealTxt(x)}</span></div><div class="bd"><button class="x" aria-label="إغلاق">×</button><span class="eyebrow">${x.label} · ${lsPlace(x,"·")}</span><h3 id="mdT" style="font-size:28px;color:var(--burg)">${x.t}</h3><div class="price">${x.type==="sale"&&String(x.note||"").includes("بأسعار")?"<small>يبدأ من</small>":""}${lsPrice(x)}</div><div class="specs">${lsSpecs(x)}</div>${noteHTML(x.note)}${x.feat&&x.feat.length?`<div class="tags">${x.feat.map(f=>`<span>${f}</span>`).join("")}</div>`:""}<div class="ls-acts">${waForm("wafL","استفسر على واتساب")}<a class="btn btn-g" href="tel:+966534977299">اتصال</a><a class="ls-src" href="${x.url}" target="_blank" rel="noopener">الإعلان على تطبيق عقار ↗</a></div></div></div>`;
   waBind(m,()=>unitLead(x));
   mountModal(m,opener);
+  window.datacub?.track("listing_viewed",{...dcListing(x),units:1});
 }
 /* نافذة المجموعة: كل وحدة بسعرها ومساحتها وغرفها، وزر «استفسر» يختار الوحدة لنموذج واتساب */
 function openGroup(id,opener){
@@ -54,9 +55,10 @@ function openGroup(id,opener){
     pick=g.find(u=>u.id===+b.dataset.u)||null;m.querySelectorAll(".u-ask").forEach(o=>o.setAttribute("aria-pressed",o===b));
     m.querySelector(".u-pick").innerHTML=`الوحدة المختارة: <b class="num">${fmt(pick.price)}</b> ريال${yr}${pick.area?` · <b class="num">${pick.area}</b> م²`:""}${pick.beds?` · <b class="num">${pick.beds}</b> غرف`:""}`;
     const p=m.querySelector(".waf [name=p]");if(p)p.focus()});
-  waBind(m,()=>pick?unitLead(pick):{kind:"عقار من مشاريعنا",prop:`${x.t} (${dealTxt(x)}، ${unitWord(g.length)}) · ${lsPlace(x)}`,details:`أرقام الإعلانات: ${us.map(u=>u.id).join("، ")}`,
+  waBind(m,()=>pick?unitLead(pick):{listing:us[0],kind:"عقار من مشاريعنا",prop:`${x.t} (${dealTxt(x)}، ${unitWord(g.length)}) · ${lsPlace(x)}`,details:`أرقام الإعلانات: ${us.map(u=>u.id).join("، ")}`,
     msg:`أرغب في الاستفسار عن هذه الوحدات:\n${x.t} (${dealTxt(x)})\n${lsPlace(x)}\n${unitWord(g.length)}، تبدأ من ${fmt(lo)} ريال${yr}`});
   mountModal(m,opener);
+  window.datacub?.track("listing_viewed",{...dcListing(us[0]),units:g.length});
 }
 /* «عقارات نسوّقها»: التصفية، و«عرض المزيد» بعد 9 بطاقات */
 const LS_STEP=9,LF={lf:"all",lt:"all"};
@@ -71,6 +73,7 @@ function renderListings(){
   const el=document.getElementById("llist");if(!el)return;
   const u=L.filter(lsMatch);lsShown=LS_STEP;
   el.innerHTML=u.length?listHTML(u):`<p class="lnone">لا توجد عقارات بهذا التصنيف الآن. جرّب تصنيفًا آخر.</p>`;
+  window.datacub?.track("search_completed",{has_results:!!u.length,results:u.length,deal:/^(sale|rent)$/.test(LF.lf)?LF.lf:"all",by_city:!/^(all|sale|rent)$/.test(LF.lf),property_type:LF.lt==="all"?"all":DC_TYPE[LF.lt]||"other"});
   lsLimit();FX.cards([...el.children].filter(c=>!c.hidden));
 }
 function moreListings(){

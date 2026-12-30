@@ -57,6 +57,8 @@
 ## القياس
 Google Tag Manager: `GTM-K3HG7TJR` (في رأس كل صفحة). كل أدوات القياس والبكسلات تُضاف من داخل GTM.
 
+datacub (تحليلات الموقع، المشروع `q0c171tr`): سكربته في رأس كل صفحة مباشرة، وليس من داخل GTM. أحداثه: `lead_submitted` و`listing_inquiry_submitted` و`listing_viewed` و`search_completed` و`estimate_calculated`، وشرحها في `assets/js/core/leads.js`.
+
 ## مصدر كل طلب
 - `assets/js/core/tracking.js` يحفظ مصدر الزيارة ويرسله مع كل طلب، فيظهر في عمود «المصدر» في جدول العملاء وفي إيميل التنبيه.
 - المصدر من `utm_*` في رابط الإعلان. وإن لم توجد: رمز نقرة المنصة (مثل `ttclid`)، أو الموقع السابق، أو التطبيق.
